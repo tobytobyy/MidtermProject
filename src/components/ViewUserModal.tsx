@@ -6,6 +6,7 @@ import {
   Text,
   StyleSheet,
   ScrollView,
+  ActivityIndicator,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 
@@ -15,6 +16,15 @@ interface Props {
   visible: boolean;
   user: User | null;
   onClose: () => void;
+}
+
+function initials(name?: string) {
+  if (!name) return '';
+  return name
+    .split(' ')
+    .map(n => n[0]?.toUpperCase() ?? '')
+    .slice(0, 2)
+    .join('');
 }
 
 export default function ViewUserModal({ visible, user, onClose }: Props) {
@@ -42,6 +52,16 @@ export default function ViewUserModal({ visible, user, onClose }: Props) {
           </View>
 
           <ScrollView keyboardShouldPersistTaps="handled">
+            <View style={styles.avatar}>
+              {user?.image ? (
+                <ActivityIndicator />
+              ) : (
+                <Text style={styles.avatarText}>
+                  {initials(user?.username ?? user?.email)}
+                </Text>
+              )}
+            </View>
+
             <Text style={styles.label}>User ID</Text>
             <Text style={styles.readonlyValue}>{user?._id ?? ''}</Text>
 
@@ -70,6 +90,16 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   sheetTitle: { fontSize: 18, fontWeight: '700' },
+  avatar: {
+    width: 96,
+    height: 96,
+    borderRadius: 48,
+    backgroundColor: '#e2e8f0',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  avatarText: { fontSize: 28, fontWeight: '700', color: '#111827' },
   label: { fontSize: 12, color: '#666', marginTop: 8, marginBottom: 4 },
   readonlyValue: {
     borderWidth: 1,

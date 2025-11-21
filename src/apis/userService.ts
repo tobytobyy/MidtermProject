@@ -4,6 +4,7 @@ export type User = {
   _id: string;
   email: string;
   username: string;
+  image?: string;
 };
 
 export type ApiError = { message?: string };
